@@ -93,10 +93,10 @@ function handleSearch() {
           <h2>{countryName}</h2>
         </div>
 
-        <div className="detected">
-          <span className="pulse" />
-          {countryReady ? t.countryDetected : t.detectingCountry}
-        </div>
+   //   <div className="detected">
+   //       <span className="pulse" />
+  //        {countryReady ? t.countryDetected : t.detectingCountry}
+  //      </div>
       </div>
 
       <div className="search-panel">
