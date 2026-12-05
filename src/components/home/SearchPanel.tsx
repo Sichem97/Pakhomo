@@ -64,26 +64,27 @@ export default function SearchPanel({
   onViewAll,
 }: SearchPanelProps) {
 
-const [error, setError] = useState('')
-function handleSearch() {
-  if (!countryReady) {
-    setError('Please wait while we detect your country.')
-    return
-  }
+  const [error, setError] = useState('')
 
-  if (!query.trim()) {
-    setError('Please enter a search keyword.')
-    return
-  }
+  function handleSearch() {
+    if (!countryReady) {
+      setError('Please wait while we detect your country.')
+      return
+    }
 
-  if (!city || !kind) {
-    setError('Please complete all search fields.')
-    return
-  }
+    if (!query.trim()) {
+      setError('Please enter a search keyword.')
+      return
+    }
 
-  setError('')
-  onViewAll()
-}
+    if (!city || !kind) {
+      setError('Please complete all search fields.')
+      return
+    }
+
+    setError('')
+    onViewAll()
+  }
 
   return (
     <>
@@ -92,8 +93,7 @@ function handleSearch() {
           <span className="overline">{t.exploreIn}</span>
           <h2>{countryName}</h2>
         </div>
-
-  
+      </div>
 
       <div className="search-panel">
         <div className="search-input">
@@ -148,13 +148,14 @@ function handleSearch() {
           {t.search}
           <ArrowRight size={15} />
         </button>
+
         {error && (
-        <p className="search-error" role="alert">
-          {error}
-        </p>
-      )}
+          <p className="search-error" role="alert">
+            {error}
+          </p>
+        )}
       </div>
-      
+
       <div className="listing-toolbar">
         <div className="tabs">
           <button
